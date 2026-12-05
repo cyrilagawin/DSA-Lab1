@@ -29,7 +29,6 @@ An int[] scores backing array plus three fields: scores, capacity, and the activ
 |----------|----------|------|
 | `Method` | Behavior | Cost |
 |----------|----------|------|
-
 `grow() (private)` | Doubles capacity, copies only active elements into a new array | O(n) |
 `addInitial(int value)`	|Seeds a value during setup; reports an error if already full; never grows | O(1) |
 `display()`	| Prints the whole backing array, active size, and capacity	| O(n) |
@@ -96,7 +95,6 @@ Result [75, 88, 90, 99, 0], 5 comparisons. The worst case for n = 4 would be 4·
 |----- | ---------------- | -------- | ------------- |
 | Test | `Input / action` | Expected | Actual result |
 |----- | ---------------- | -------- | ------------- |
- 
 Access first index	| `getScore(0)` | 72, O(1) | OptionalInt[72], O(1) |
 Access last valid index	| `getScore(2)` | 84, O(1) | OptionalInt[84], O(1) |
 Access invalid index | `getScore(5)` | Error + empty	| [Error] Access failed: Index 5 out of active bounds. → OptionalInt.empty |
