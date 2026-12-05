@@ -26,9 +26,9 @@ A class adviser maintains a list of quiz scores and needs to inspect or update a
 
 An int[] scores backing array plus three fields: scores, capacity, and the active size. Elements scores[0..size-1] are valid; slots scores[size..capacity-1] are unused.
 
-
+|----------|----------|------|
 | `Method` | Behavior | Cost |
-
+|----------|----------|------|
 
 `grow() (private)` | Doubles capacity, copies only active elements into a new array | O(n)
 `addInitial(int value)`	|Seeds a value during setup; reports an error if already full; never grows | O(1)
@@ -38,7 +38,7 @@ An int[] scores backing array plus three fields: scores, capacity, and the activ
 `insertAt(int index, int value)` | Grows if full, shifts elements right, then inserts | O(n) worst / O(1) best
 `deleteAt(int index)` | Shifts elements left, clears the stale slot, then shrinks | O(n) worst / O(1) best
 `bubbleSort()` | In-place sort with early exit on a clean pass | O(n²) worst / O(n) best
-|----------|----------|------|
+
 
 ## Design notes
 
@@ -93,8 +93,9 @@ Result [75, 88, 90, 99, 0], 5 comparisons. The worst case for n = 4 would be 4·
 
 ## Test-Evidence Table
 
+|----- | ---------------- | -------- | ------------- |
 | Test | `Input / action` | Expected | Actual result |
-
+|----- | ---------------- | -------- | ------------- |
 
 Access first index	| `getScore(0)` | 72, O(1) | OptionalInt[72], O(1)
 Access last valid index	| `getScore(2)` | 84, O(1) | OptionalInt[84], O(1)
@@ -114,7 +115,7 @@ Growth from empty |	`insertAt(0, 42) where capacity = 0`	| Capacity 0 → 2 | [g
 Seed past capacity	| `addInitial(3) where capacity = 2`	| Error	| [Error] Seed failed: Array is full (capacity 2).
 Sort worst case |	`bubbleSort() on reverse-sorted n = 5` | 	10 comparisons	| 10 comparisons
 Sort best case	| `bubbleSort() on sorted n = 5`	| 4 comparisons | 	4 comparisons
-|----- | ---------------- | -------- | ------------- |
+
 
 ## Sample Console Log
 ```
@@ -210,15 +211,14 @@ The guided OpenCode workflow in the lab was followed:
 4. **Test:** ran normal, edge, and growth cases independently; all figures in the evidence table come from actual console output.
 5. **Document:** this report records the process.
 
-
+|------|--------|
 | Item | Record |
-
+|------|--------|
 Model used	| OpenCode (instructor-approved agentic-AI workflow) |
 Prompt used	| "Act as a Java tutor. Help me design pseudocode for Arrays and Complexity Basics. Do not write full code until I explain the algorithm back to you." |
 Suggestion adopted	| Doubling growth with amortised O(1) appends; index validation before grow(); OptionalInt return from getScore instead of a -1 sentinel; cost annotations and a comparison counter in the output
 Suggestion rejected |	Fixed capacity that throws when full (replaced by growth); tombstone deletion with a -1 marker (replaced by shift-left) |
 Verification	| Every method exercised in main; the manual traces above match the actual console output
-|------|--------|
 
 ## AI Collaboration Statement
 This lab report and code repository were developed using an AI-assisted workflow. Generative AI was used to assist in structuring pseudocode, formatting execution traces, and organizing documentation. The final logic, bounds checking, and complexity analyses were verified and executed by the student in compliance with CpE 211 course policies.
