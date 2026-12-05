@@ -30,14 +30,14 @@ An int[] scores backing array plus three fields: scores, capacity, and the activ
 | `Method` | Behavior | Cost |
 |----------|----------|------|
 
-`grow() (private)` | Doubles capacity, copies only active elements into a new array | O(n)
-`addInitial(int value)`	|Seeds a value during setup; reports an error if already full; never grows | O(1)
-`display()`	| Prints the whole backing array, active size, and capacity	| O(n)
-`getScore(int index)` | Returns the score as OptionalInt, or empty if out of bounds	| O(1)
-`updateScore(int index, int value)`	| Overwrites a score by position | O(1)
-`insertAt(int index, int value)` | Grows if full, shifts elements right, then inserts | O(n) worst / O(1) best
-`deleteAt(int index)` | Shifts elements left, clears the stale slot, then shrinks | O(n) worst / O(1) best
-`bubbleSort()` | In-place sort with early exit on a clean pass | O(n²) worst / O(n) best
+`grow() (private)` | Doubles capacity, copies only active elements into a new array | O(n) |
+`addInitial(int value)`	|Seeds a value during setup; reports an error if already full; never grows | O(1) |
+`display()`	| Prints the whole backing array, active size, and capacity	| O(n) |
+`getScore(int index)` | Returns the score as OptionalInt, or empty if out of bounds	| O(1) |
+`updateScore(int index, int value)`	| Overwrites a score by position | O(1) |
+`insertAt(int index, int value)` | Grows if full, shifts elements right, then inserts | O(n) worst / O(1) best |
+`deleteAt(int index)` | Shifts elements left, clears the stale slot, then shrinks | O(n) worst / O(1) best |
+`bubbleSort()` | In-place sort with early exit on a clean pass | O(n²) worst / O(n) best | 
 
 
 ## Design notes
@@ -96,25 +96,25 @@ Result [75, 88, 90, 99, 0], 5 comparisons. The worst case for n = 4 would be 4·
 |----- | ---------------- | -------- | ------------- |
 | Test | `Input / action` | Expected | Actual result |
 |----- | ---------------- | -------- | ------------- |
-
-Access first index	| `getScore(0)` | 72, O(1) | OptionalInt[72], O(1)
-Access last valid index	| `getScore(2)` | 84, O(1) | OptionalInt[84], O(1)
-Access invalid index | `getScore(5)` | Error + empty	| [Error] Access failed: Index 5 out of active bounds. → OptionalInt.empty
-Real -1 score | `getScore(0) where value is -1`	| Present | OptionalInt[-1], present: true
-Missing index |	`getScore(9)`	| Empty	| OptionalInt.empty, present: false
-Middle insert | `insertAt(1, 88)`	| [72, 88, 90, 84, 0]	| Same
-Front insert | `insertAt(0, 99)` | All shift right, [99, 72, 88, 90, 84] | Same
-Update | `updateScore(1, 75)`	| [99, 75, 88, 90, 84]	| Same
-Delete final active	| `deleteAt(4)` | [99, 75, 88, 90, 0] |	Same
-Reject invalid insert |	`insertAt(-1, 50), insertAt(10, 50)`	| Error	| [Error] Insert failed: Index ... out of bounds [0, 4].
-Reject invalid update/delete | `updateScore(99, 50), deleteAt(99)` | Error | [Error] ... out of active bounds. / out of bounds.
-Sort nearly ordered |	`bubbleSort() on size 4` | [75, 88, 90, 99, 0]	| Same, 5 comparisons
-Growth on full array | `insertAt(2, 25) where size = capacity = 4` | Capacity 4 → 8	| [grow] Capacity 4 -> 8 (copied 4 active element(s))
-No growth with spare room	| `insertAt(0, 5) after growth`	| No grow line	 | No grow line emitted
-Growth from empty |	`insertAt(0, 42) where capacity = 0`	| Capacity 0 → 2 | [grow] Capacity 0 -> 2 (copied 0 active element(s))
-Seed past capacity	| `addInitial(3) where capacity = 2`	| Error	| [Error] Seed failed: Array is full (capacity 2).
-Sort worst case |	`bubbleSort() on reverse-sorted n = 5` | 	10 comparisons	| 10 comparisons
-Sort best case	| `bubbleSort() on sorted n = 5`	| 4 comparisons | 	4 comparisons
+ 
+Access first index	| `getScore(0)` | 72, O(1) | OptionalInt[72], O(1) |
+Access last valid index	| `getScore(2)` | 84, O(1) | OptionalInt[84], O(1) |
+Access invalid index | `getScore(5)` | Error + empty	| [Error] Access failed: Index 5 out of active bounds. → OptionalInt.empty |
+Real -1 score | `getScore(0) where value is -1`	| Present | OptionalInt[-1], present: true |
+Missing index |	`getScore(9)`	| Empty	| OptionalInt.empty, present: false |
+Middle insert | `insertAt(1, 88)`	| [72, 88, 90, 84, 0]	| Same |
+Front insert | `insertAt(0, 99)` | All shift right, [99, 72, 88, 90, 84] | Same |
+Update | `updateScore(1, 75)`	| [99, 75, 88, 90, 84]	| Same |
+Delete final active	| `deleteAt(4)` | [99, 75, 88, 90, 0] |	Same |
+Reject invalid insert |	`insertAt(-1, 50), insertAt(10, 50)`	| Error	| [Error] Insert failed: Index ... out of bounds [0, 4]. |
+Reject invalid update/delete | `updateScore(99, 50), deleteAt(99)` | Error | [Error] ... out of active bounds. / out of bounds. |
+Sort nearly ordered |	`bubbleSort() on size 4` | [75, 88, 90, 99, 0]	| Same, 5 comparisons |
+Growth on full array | `insertAt(2, 25) where size = capacity = 4` | Capacity 4 → 8	| [grow] Capacity 4 -> 8 (copied 4 active element(s)) |
+No growth with spare room	| `insertAt(0, 5) after growth`	| No grow line	 | No grow line emitted |
+Growth from empty |	`insertAt(0, 42) where capacity = 0`	| Capacity 0 → 2 | [grow] Capacity 0 -> 2 (copied 0 active element(s)) |
+Seed past capacity	| `addInitial(3) where capacity = 2`	| Error	| [Error] Seed failed: Array is full (capacity 2). |
+Sort worst case |	`bubbleSort() on reverse-sorted n = 5` | 	10 comparisons	| 10 comparisons |
+Sort best case	| `bubbleSort() on sorted n = 5`	| 4 comparisons | 	4 comparisons |
 
 
 ## Sample Console Log
