@@ -26,8 +26,9 @@ A class adviser maintains a list of quiz scores and needs to inspect or update a
 
 An int[] scores backing array plus three fields: scores, capacity, and the active size. Elements scores[0..size-1] are valid; slots scores[size..capacity-1] are unused.
 
-|----------|----------|------|
+
 | `Method` | Behavior | Cost |
+|----------|----------|------|
 
 `grow() (private)` | Doubles capacity, copies only active elements into a new array | O(n)
 `addInitial(int value)`	|Seeds a value during setup; reports an error if already full; never grows | O(1)
@@ -91,8 +92,9 @@ Result [75, 88, 90, 99, 0], 5 comparisons. The worst case for n = 4 would be 4·
 ```
 
 ## Test-Evidence Table
-|----- | ---------------- | -------- | ------------- |
+
 | Test | `Input / action` | Expected | Actual result |
+|----- | ---------------- | -------- | ------------- |
 
 Access first index	| `getScore(0)` | 72, O(1) | OptionalInt[72], O(1)
 Access last valid index	| `getScore(2)` | 84, O(1) | OptionalInt[84], O(1)
@@ -208,9 +210,9 @@ The guided OpenCode workflow in the lab was followed:
 4. **Test:** ran normal, edge, and growth cases independently; all figures in the evidence table come from actual console output.
 5. **Document:** this report records the process.
 
-|------|--------|
-| Item | Record |
 
+| Item | Record |
+|------|--------|
 Model used	| OpenCode (instructor-approved agentic-AI workflow) |
 Prompt used	| "Act as a Java tutor. Help me design pseudocode for Arrays and Complexity Basics. Do not write full code until I explain the algorithm back to you." |
 Suggestion adopted	| Doubling growth with amortised O(1) appends; index validation before grow(); OptionalInt return from getScore instead of a -1 sentinel; cost annotations and a comparison counter in the output
