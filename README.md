@@ -26,7 +26,7 @@ A class adviser maintains a list of quiz scores and needs to inspect or update a
 
 An int[] scores backing array plus three fields: scores, capacity, and the active size. Elements scores[0..size-1] are valid; slots scores[size..capacity-1] are unused.
 
-|----------|----------|------|
+
 | `Method` | Behavior | Cost |
 |----------|----------|------|
 `grow() (private)` | Doubles capacity, copies only active elements into a new array | O(n) |
@@ -92,7 +92,7 @@ Result [75, 88, 90, 99, 0], 5 comparisons. The worst case for n = 4 would be 4·
 
 ## Test-Evidence Table
 
-|----- | ---------------- | -------- | ------------- |
+
 | Test | `Input / action` | Expected | Actual result |
 |----- | ---------------- | -------- | ------------- |
 Access first index	| `getScore(0)` | 72, O(1) | OptionalInt[72], O(1) |
